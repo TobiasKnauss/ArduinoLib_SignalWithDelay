@@ -1,11 +1,13 @@
 #include "SignalWithDelay.h"
 
 //--------------------------------------------------------------------
-SignalWithDelay::SignalWithDelay (uint16_t i_DelayForOn_Milliseconds,
+SignalWithDelay::SignalWithDelay (bool     i_LowActive,
+                                  uint16_t i_DelayForOn_Milliseconds,
                                   uint16_t i_DelayForOff_Milliseconds)
 {
-  m_DelayForOn_Milliseconds  = i_DelayForOn_Milliseconds;
-  m_DelayForOff_Milliseconds = i_DelayForOff_Milliseconds;
+  m_LowActive                 = i_LowActive;
+  m_DelayForOn_Milliseconds   = i_DelayForOn_Milliseconds;
+  m_DelayForOff_Milliseconds  = i_DelayForOff_Milliseconds;
 
   Reset ();
 }
@@ -13,13 +15,17 @@ SignalWithDelay::SignalWithDelay (uint16_t i_DelayForOn_Milliseconds,
 //--------------------------------------------------------------------
 bool SignalWithDelay::Process (bool i_State)
 {
+  if (m_LowActive)
+    i_State = !i_State;
+
+  uint32_t timeStamp = millis ();
   if (i_State != m_State)
   {
     if (i_State != m_LastState)
-      m_StartOfStateChange = millis ();
+      m_StartOfStateChange = timeStamp;
 
     uint16_t delay = i_State ? m_DelayForOn_Milliseconds : m_DelayForOff_Milliseconds;
-    if (millis () - m_StartOfStateChange >= delay)
+    if (timeStamp - m_StartOfStateChange >= delay)
       m_State = i_State;
   }
 

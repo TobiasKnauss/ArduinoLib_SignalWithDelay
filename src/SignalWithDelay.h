@@ -14,14 +14,16 @@ private:
   uint16_t m_DelayForOn_Milliseconds;
   uint16_t m_DelayForOff_Milliseconds;
 
-  bool          m_State;
-  bool          m_LastState;
-  unsigned long m_StartOfStateChange;
+  bool      m_LowActive;
+  bool      m_State;
+  bool      m_LastState;
+  uint32_t  m_StartOfStateChange;
 
 //==================== Constructors ====================
 
 public:
-  SignalWithDelay ( uint16_t i_DelayForOn_Milliseconds,
+  SignalWithDelay ( bool     i_LowActive,
+                    uint16_t i_DelayForOn_Milliseconds,
                     uint16_t i_DelayForOff_Milliseconds);
 
 //==================== Public Methods ====================

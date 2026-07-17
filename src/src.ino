@@ -1,6 +1,6 @@
 #include "SignalWithDelay.h"
 
-SignalWithDelay signal = SignalWithDelay (20, 10);
+SignalWithDelay signal = SignalWithDelay (true, 20, 10);
 
 void setup ()
 {
