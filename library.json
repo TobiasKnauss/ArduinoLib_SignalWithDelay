@@ -1,0 +1,20 @@
+{
+  "name": "SignalWithDelay",
+  "version": "0.3.0",
+  "description": "Delay a digital signal by given ON-delay and OFF-delay, e.g. for debouncing.",
+  "keywords": ["Arduino", "signal", "delay", "debounce"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TobiasKnauss/ArduinoLib_SignalWithDelay"
+  },
+  "authors": [
+    {
+      "name": "Tobias Knauss",
+      "email": "tobias.knauss@web.de"
+    }
+  ],
+  "license": "MIT",
+  "frameworks": "arduino",
+  "platforms": "atmelavr",
+  "headers": "SignalWithDelay.h"
+}
