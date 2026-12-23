@@ -1,6 +1,6 @@
 {
   "name": "SignalWithDelay",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Delay a digital signal by given ON-delay and OFF-delay, e.g. for debouncing.",
   "keywords": ["Arduino", "signal", "delay", "debounce"],
   "repository": {
