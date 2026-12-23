@@ -28,7 +28,7 @@ SignalWithDelay* pSignal = new SignalWithDelay (true, 50, 0);
 //  0: no OFF-delay.
 ```
 
-The function `bool Process (bool i_State)` must be called cyclically on the created object to evaluate the elapsed time and set the output.
+The function `bool Process (bool i_State)` must be called cyclically on the created object to evaluate the received state and the elapsed time and return the delayed state.
 
 Example:
 ```c++
@@ -36,7 +36,7 @@ bool debouncedState = signal.Process (state);
 bool debouncedState = pSignal->Process (state);
 ```
 
-A reset method `void Reset ()` allows resetting all states elapsed times.
+A reset method `void Reset ()` allows resetting all cached states and elapsed times.
 Example:
 ```c++
 signal.Reset ();
@@ -51,6 +51,12 @@ Arduino.
 ### Digital inputs
 
 If you are looking for debouncing a digital input, try the library __DigitalInputWithDelay__, available at [Github repository][Github_DigitalInputWithDelay] and [PlatformIO registry][PlatformIO_DigitalInputWithDelay]. It internally uses this library.
+
+### Updates
+
+The github repsitory (link above) may contain newer versions of the library and/or enhancements and corrections in the README.
+Code changes will be published on the PlatformIO registry soon after, but other types of changes may appear delayed because creating a new version number --which is requires for every publication-- is pointless if only the README or other non-code-related files are changed.
+
 
 
 [Github_SignalWithDelay]:       https://github.com/TobiasKnauss/ArduinoLib_SignalWithDelay
