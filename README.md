@@ -4,7 +4,7 @@
 This library is available at [Github repository][Github_SignalWithDelay] and [PlatformIO registry][PlatformIO_SignalWithDelay].
 
 ## Description
-SignalWithDelay is a C++ library for Arduino that provides a single class of the same name.
+SignalWithDelay is a C++ library for Arduino that provides a single class of the same name.\
 It delays state changes of a digital signal (or any boolean variable) by configurable durations, with independent delay times for ON and OFF transitions. This is useful for debouncing mechanical switches and filtering unstable signal transitions.
 
 ## Usage
@@ -44,7 +44,7 @@ pSignal->Reset ();
 ```
 
 ## Dependencies
-Arduino.
+- Arduino
 
 ## Notices
 
@@ -54,8 +54,8 @@ If you are looking for debouncing a digital input, try the library __DigitalInpu
 
 ### Updates
 
-The github repsitory (link above) may contain newer versions of the library and/or enhancements and corrections in the README.
-Code changes will be published on the PlatformIO registry soon after, but other types of changes may appear delayed because creating a new version number --which is requires for every publication-- is pointless if only the README or other non-code-related files are changed.
+The github repsitory (link above) may contain newer versions of the library and/or enhancements and corrections in the README.\
+Code changes will be published in the PlatformIO registry soon after, but other types of changes may appear delayed because creating a new version number --which is requires for every publication-- is pointless if only the README or other non-code-related files are changed.
 
 
 
